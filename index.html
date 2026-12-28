@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101010">
+  <meta name="description" content="Akash Design Studio — T-shirt printing, logo design, visiting cards and complete brand identity solutions.">
+  <title>Akash Design Studio | Print. Design. Brand.</title>
+  <style>
+    :root {
+      --bg: #101010;
+      --panel: #191919;
+      --panel2: #202020;
+      --text: #f6f3ed;
+      --muted: #b7b2a8;
+      --gold: #d8b56d;
+      --gold2: #f2d99a;
+      --line: rgba(216,181,109,.24);
+      --green: #25d366;
+      --radius: 18px;
+      --max: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+    .container { width: min(var(--max), calc(100% - 40px)); margin: 0 auto; }
+    .announcement {
+      text-align: center; padding: 8px 16px; font-size: .82rem;
+      background: var(--gold); color: #17130b; font-weight: 700;
+      letter-spacing: .04em;
+    }
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(16,16,16,.93); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+    .nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand-mark {
+      width: 46px; height: 46px; display: grid; place-items: center; flex: 0 0 auto;
+      border: 1px solid var(--gold); border-radius: 12px; color: var(--gold2);
+      font-weight: 900; letter-spacing: -2px; font-size: 1.1rem;
+      box-shadow: inset 0 0 18px rgba(216,181,109,.08);
+    }
+    .brand-name { font-weight: 850; letter-spacing: .035em; font-size: .98rem; line-height: 1.25; }
+    .brand-tag { display: block; color: var(--gold); font-size: .67rem; letter-spacing: .18em; margin-top: 4px; }
+    .nav-links { display: flex; align-items: center; gap: 25px; font-size: .9rem; color: #e1ddd5; }
+    .nav-links a:hover { color: var(--gold2); }
+    .nav-cta, .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 12px 18px; border-radius: 999px; border: 1px solid var(--gold);
+      background: var(--gold); color: #17130b; font-weight: 800; cursor: pointer;
+      transition: transform .2s, background .2s, border-color .2s;
+    }
+    .nav-cta:hover, .btn:hover { transform: translateY(-2px); background: var(--gold2); }
+    .btn-outline { background: transparent; color: var(--text); border-color: rgba(255,255,255,.28); }
+    .btn-outline:hover { background: #242424; border-color: var(--gold); }
+    .menu-toggle { display: none; border: 1px solid var(--line); color: var(--text); background: var(--panel); padding: 8px 12px; border-radius: 10px; }
+    .hero { position: relative; overflow: hidden; padding: 88px 0 82px; }
+    .hero::before {
+      content: ""; position: absolute; width: 560px; height: 560px; border-radius: 50%;
+      top: -230px; right: -100px; pointer-events: none;
+      background: radial-gradient(circle, rgba(216,181,109,.16), rgba(216,181,109,0) 68%);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.12fr .88fr; align-items: center; gap: 60px; position: relative; }
+    .eyebrow { color: var(--gold); font-size: .78rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
+    h1 { margin: 18px 0 20px; font-size: clamp(2.7rem, 5.7vw, 5.1rem); line-height: 1.03; letter-spacing: -.055em; max-width: 700px; }
+    h1 span { color: var(--gold); }
+    .hero p { color: var(--muted); font-size: 1.08rem; max-width: 590px; margin: 0 0 28px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-note { color: #8e8980; font-size: .83rem; margin-top: 20px; }
+    .hero-art { min-height: 390px; position: relative; display: grid; place-items: center; }
+    .art-glow { position: absolute; width: 320px; height: 320px; background: radial-gradient(circle, rgba(216,181,109,.15), transparent 70%); }
+    .mockup { position: relative; width: min(100%, 420px); height: 370px; }
+    .mock-card {
+      position: absolute; border: 1px solid rgba(216,181,109,.42);
+      background: linear-gradient(145deg, #292722, #111);
+      box-shadow: 0 25px 70px rgba(0,0,0,.4); border-radius: 18px;
+    }
+    .mock-card.card-one { width: 235px; height: 145px; right: 0; top: 22px; transform: rotate(9deg); padding: 20px; }
+    .mock-card.card-two { width: 225px; height: 140px; left: 0; bottom: 24px; transform: rotate(-8deg); padding: 18px; }
+    .mock-shirt {
+      position: absolute; width: 200px; height: 230px; left: 50%; top: 50%;
+      transform: translate(-50%,-50%); background: linear-gradient(130deg,#3a3a3a,#171717);
+      clip-path: polygon(28% 5%, 41% 0, 50% 9%, 59% 0, 72% 5%, 100% 22%, 84% 46%, 72% 37%, 76% 100%, 24% 100%, 28% 37%, 16% 46%, 0 22%);
+      filter: drop-shadow(0 22px 22px rgba(0,0,0,.5));
+    }
+    .shirt-print { position: absolute; top: 42%; left: 50%; transform: translate(-50%,-50%); color: var(--gold2); font-size: 1.4rem; font-weight: 950; letter-spacing: -.08em; }
+    .mock-label { color: var(--gold); font-size: .62rem; letter-spacing: .18em; }
+    .mock-big { font-weight: 900; font-size: 1.2rem; line-height: 1.2; margin-top: 10px; }
+    .mock-small { font-size: .65rem; color: #aaa; margin-top: 8px; }
+    .section { padding: 82px 0; }
+    .section-alt { background: #151515; border-top: 1px solid rgba(255,255,255,.04); border-bottom: 1px solid rgba(255,255,255,.04); }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 34px; }
+    .section h2 { margin: 8px 0 0; font-size: clamp(2rem, 3.8vw, 3.1rem); line-height: 1.12; letter-spacing: -.04em; }
+    .section-intro { color: var(--muted); max-width: 520px; margin: 0; }
+    .services-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; }
+    .service-card {
+      background: linear-gradient(145deg, #202020, #171717); border: 1px solid rgba(255,255,255,.08);
+      padding: 25px 22px; border-radius: var(--radius); min-height: 240px;
+      transition: transform .2s, border-color .2s;
+    }
+    .service-card:hover { transform: translateY(-5px); border-color: var(--line); }
+    .service-icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; color: var(--gold); background: rgba(216,181,109,.1); font-size: 1.35rem; margin-bottom: 22px; }
+    .service-card h3 { margin: 0 0 8px; font-size: 1.08rem; }
+    .service-card p { margin: 0; color: var(--muted); font-size: .9rem; }
+    .service-card a { display: inline-block; margin-top: 18px; font-size: .85rem; color: var(--gold2); font-weight: 750; }
+    .benefit-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .benefit { padding: 25px; border-left: 2px solid var(--gold); background: rgba(255,255,255,.025); border-radius: 0 14px 14px 0; }
+    .benefit h3 { margin: 0 0 7px; }
+    .benefit p { margin: 0; color: var(--muted); font-size: .93rem; }
+    .portfolio-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .portfolio-item { overflow: hidden; border-radius: var(--radius); border: 1px solid rgba(255,255,255,.08); background: var(--panel); }
+    .portfolio-visual { min-height: 215px; display: grid; place-items: center; padding: 20px; background: radial-gradient(circle at 50% 20%, #343027, #171717 68%); }
+    .portfolio-item:nth-child(2) .portfolio-visual { background: radial-gradient(circle at 50% 20%, #2d3434, #171717 68%); }
+    .portfolio-item:nth-child(3) .portfolio-visual { background: radial-gradient(circle at 50% 20%, #37302a, #171717 68%); }
+    .portfolio-caption { padding: 17px 19px 20px; }
+    .portfolio-caption h3 { margin: 0 0 4px; font-size: 1rem; }
+    .portfolio-caption p { margin: 0; color: var(--muted); font-size: .87rem; }
+    .shirt-illustration { width: 130px; height: 150px; position: relative; background: #ded8ca; clip-path: polygon(28% 5%,41% 0,50% 9%,59% 0,72% 5%,100% 22%,84% 46%,72% 37%,76% 100%,24% 100%,28% 37%,16% 46%,0 22%); }
+    .shirt-illustration::after { content: "ADS"; position: absolute; top: 44%; left: 50%; transform: translate(-50%,-50%); color: #1a1a1a; font-weight: 950; font-size: 1.2rem; }
+    .logo-illustration { width: 145px; height: 145px; border: 2px solid var(--gold); border-radius: 50%; display: grid; place-items: center; color: var(--gold2); font-weight: 950; font-size: 2.5rem; letter-spacing: -.1em; box-shadow: 0 0 35px rgba(216,181,109,.12); }
+    .card-illustration { width: 220px; height: 125px; border: 1px solid var(--gold); border-radius: 9px; background: linear-gradient(135deg,#25231f,#111); padding: 18px; transform: rotate(-5deg); box-shadow: 0 15px 30px #0008; }
+    .card-illustration b { display: block; font-size: 1.05rem; color: var(--gold2); }
+    .card-illustration small { display: block; color: #bdb8ad; font-size: .62rem; margin-top: 5px; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .price-card { border: 1px solid rgba(255,255,255,.1); background: var(--panel); border-radius: var(--radius); padding: 25px; }
+    .price-card.featured { border-color: var(--gold); box-shadow: 0 0 35px rgba(216,181,109,.08); }
+    .price-card h3 { margin: 0 0 6px; }
+    .price-card .price { color: var(--gold2); font-size: 1.9rem; font-weight: 900; margin: 12px 0; }
+    .price-card p { color: var(--muted); font-size: .9rem; min-height: 48px; }
+    .price-card ul { padding-left: 19px; color: #ddd7cb; font-size: .9rem; margin: 20px 0; }
+    .price-card li { margin: 7px 0; }
+    .price-note { color: var(--muted); font-size: .82rem; margin-top: 18px; }
+    .order-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 40px; align-items: start; }
+    .order-aside { padding: 28px; border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(145deg,#24221d,#171717); }
+    .order-aside h3 { margin-top: 0; font-size: 1.45rem; }
+    .order-aside p { color: var(--muted); }
+    .contact-line { display: flex; gap: 12px; align-items: start; margin-top: 18px; }
+    .contact-line .mini-icon { color: var(--gold); font-size: 1.2rem; }
+    .form-card { padding: 28px; background: var(--panel); border: 1px solid rgba(255,255,255,.09); border-radius: var(--radius); }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .field { display: flex; flex-direction: column; gap: 7px; }
+    .field.full { grid-column: 1 / -1; }
+    label { font-weight: 700; font-size: .88rem; color: #e8e2d7; }
+    input, select, textarea {
+      width: 100%; border: 1px solid #3b3934; background: #111; color: var(--text);
+      border-radius: 11px; padding: 12px 13px; outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(216,181,109,.1); }
+    textarea { min-height: 115px; resize: vertical; }
+    .form-help { font-size: .79rem; color: var(--muted); margin: 12px 0 18px; }
+    .btn-whatsapp { background: var(--green); border-color: var(--green); color: #06250f; width: 100%; }
+    .btn-whatsapp:hover { background: #48e27f; border-color: #48e27f; }
+    .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    details { padding: 18px 20px; background: var(--panel); border: 1px solid rgba(255,255,255,.08); border-radius: 13px; }
+    summary { cursor: pointer; font-weight: 750; }
+    details p { color: var(--muted); margin-bottom: 0; font-size: .92rem; }
+    .cta-band { padding: 42px; border: 1px solid var(--line); border-radius: 24px; background: radial-gradient(circle at 90% 10%, rgba(216,181,109,.15), transparent 35%), #1a1916; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+    .cta-band h2 { font-size: clamp(1.7rem,3vw,2.5rem); margin: 0 0 8px; }
+    .cta-band p { margin: 0; color: var(--muted); }
+    footer { border-top: 1px solid rgba(255,255,255,.08); padding: 34px 0; color: var(--muted); font-size: .87rem; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .footer-links a:hover { color: var(--gold); }
+    .wa-float { position: fixed; right: 20px; bottom: 20px; z-index: 60; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: var(--green); color: #06250f; font-size: 1.6rem; box-shadow: 0 8px 28px #0008; }
+    .wa-float:hover { transform: translateY(-3px); }
+    .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%,20px); background: #f5f0e4; color: #17130b; padding: 12px 18px; border-radius: 12px; font-weight: 750; box-shadow: 0 10px 30px #0007; opacity: 0; pointer-events: none; transition: .25s; z-index: 100; max-width: calc(100% - 32px); }
+    .toast.show { opacity: 1; transform: translate(-50%,0); }
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 20px; }
+      .hero { padding-top: 65px; }
+      .hero-art { min-height: 330px; }
+      .mockup { transform: scale(.88); }
+      .services-grid { grid-template-columns: repeat(2,1fr); }
+      .order-grid { grid-template-columns: 1fr; }
+      .nav-links { gap: 14px; }
+      .nav-links a:not(.nav-cta) { display: none; }
+    }
+    @media (max-width: 620px) {
+      .container { width: min(100% - 28px, var(--max)); }
+      .nav { min-height: 68px; }
+      .brand-name { font-size: .83rem; }
+      .brand-mark { width: 40px; height: 40px; }
+      .nav-links { display: none; position: absolute; top: 68px; left: 0; right: 0; background: #141414; padding: 18px 22px 22px; border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; }
+      .nav-links.open { display: flex; }
+      .nav-links a:not(.nav-cta) { display: block; padding: 5px 0; }
+      .menu-toggle { display: inline-block; }
+      .nav-cta { display: none; }
+      .hero { padding: 54px 0 48px; }
+      h1 { font-size: clamp(2.6rem, 13vw, 4rem); }
+      .hero p { font-size: 1rem; }
+      .hero-art { min-height: 270px; overflow: hidden; }
+      .mockup { transform: scale(.72); transform-origin: center; }
+      .section { padding: 60px 0; }
+      .section-head { display: block; }
+      .section-intro { margin-top: 14px; }
+      .services-grid, .benefit-grid, .portfolio-grid, .pricing-grid, .faq-grid { grid-template-columns: 1fr; }
+      .service-card { min-height: auto; }
+      .benefit-grid { gap: 12px; }
+      .portfolio-visual { min-height: 190px; }
+      .form-card, .order-aside { padding: 20px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .cta-band { padding: 27px 22px; display: block; }
+      .cta-band .btn { margin-top: 20px; width: 100%; }
+      .wa-float { right: 14px; bottom: 14px; width: 53px; height: 53px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="announcement">CUSTOM PRINTING • CREATIVE DESIGN • BRANDING SOLUTIONS</div>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Akash Design Studio home">
+        <span class="brand-mark">ADS</span>
+        <span class="brand-name">AKASH DESIGN STUDIO<span class="brand-tag">PRINT · DESIGN · BRAND</span></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#services">Services</a>
+        <a href="#work">Our Work</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+        <a class="nav-cta" href="#order">Get a Quote ↗</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Your creative partner</div>
+          <h1>Make Your Brand <span>Stand Out.</span></h1>
+          <p>From custom T-shirt printing to memorable logos and premium business cards, we help turn your ideas into a brand people remember.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#order">Start Your Order <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-outline" href="#services">Explore Services</a>
+          </div>
+          <div class="hero-note">Personalised designs · Business-ready print · Friendly support</div>
+        </div>
+        <div class="hero-art" aria-label="Illustration of branded T-shirt and business cards">
+          <div class="art-glow"></div>
+          <div class="mockup">
+            <div class="mock-card card-one">
+              <div class="mock-label">AKASH DESIGN STUDIO</div>
+              <div class="mock-big">Ideas into<br>Identity.</div>
+              <div class="mock-small">PRINT · DESIGN · BRAND</div>
+            </div>
+            <div class="mock-card card-two">
+              <div class="mock-label">YOUR BRAND HERE</div>
+              <div class="mock-big">Made to<br>make an impact.</div>
+              <div class="mock-small">CUSTOM PRINTING & DESIGN</div>
+            </div>
+            <div class="mock-shirt"><div class="shirt-print">ADS</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="eyebrow">What we do</div><h2>Creative services.<br>One trusted studio.</h2></div>
+          <p class="section-intro">Whether you’re starting a new business, building a team identity or refreshing your brand, we make the process simple.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service-card"><div class="service-icon">✦</div><h3>Logo Design</h3><p>Distinctive logos and visual identity designed to fit your business.</p><a href="#order" data-service="Logo Design">Order logo ↗</a></article>
+          <article class="service-card"><div class="service-icon">▣</div><h3>T-Shirt Printing</h3><p>Custom tees for businesses, teams, events and personal projects.</p><a href="#order" data-service="T-Shirt Printing">Print your T-shirt ↗</a></article>
+          <article class="service-card"><div class="service-icon">▤</div><h3>Visiting Cards</h3><p>Professional business cards that make a strong first impression.</p><a href="#order" data-service="Visiting Card Printing">Print business cards ↗</a></article>
+          <article class="service-card"><div class="service-icon">◈</div><h3>Complete Branding</h3><p>Consistent designs for packaging, stationery and brand materials.</p><a href="#order" data-service="Complete Branding">Build your brand ↗</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="eyebrow">Why choose ADS</div><h2>Good design.<br>Thoughtful details.</h2></div>
+          <p class="section-intro">We focus on clear communication, useful design and print solutions that fit your needs.</p>
+        </div>
+        <div class="benefit-grid">
+          <div class="benefit"><h3>01. Made for your brand</h3><p>Designs tailored to your style, audience and business goals.</p></div>
+          <div class="benefit"><h3>02. Simple ordering</h3><p>Share your idea, quantity and deadline through our easy WhatsApp order form.</p></div>
+          <div class="benefit"><h3>03. Clear quotation</h3><p>Get a quote based on your design, material, quantity and print requirements.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="work">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="eyebrow">Design inspiration</div><h2>A little look at<br>what we create.</h2></div>
+          <p class="section-intro">These are illustrative mockups to show possible styles. Replace them with your own completed projects as your portfolio grows.</p>
+        </div>
+        <div class="portfolio-grid">
+          <article class="portfolio-item"><div class="portfolio-visual"><div class="shirt-illustration"></div></div><div class="portfolio-caption"><h3>Custom Apparel</h3><p>Branded T-shirts and team merchandise</p></div></article>
+          <article class="portfolio-item"><div class="portfolio-visual"><div class="logo-illustration">ADS</div></div><div class="portfolio-caption"><h3>Logo & Identity</h3><p>Clean marks with a recognisable style</p></div></article>
+          <article class="portfolio-item"><div class="portfolio-visual"><div class="card-illustration"><b>YOUR BRAND</b><small>BUSINESS CARD DESIGN</small><small>hello@yourbrand.com</small></div></div><div class="portfolio-caption"><h3>Business Stationery</h3><p>Visiting cards and branded print materials</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="eyebrow">Pricing</div><h2>Plans shaped around<br>your requirements.</h2></div>
+          <p class="section-intro">Final prices depend on quantity, materials, print method and design complexity. Ask us for a personalised quote.</p>
+        </div>
+        <div class="pricing-grid">
+          <article class="price-card"><h3>Logo Starter</h3><div class="price">Get a quote</div><p>For new businesses looking for a clear brand identity.</p><ul><li>Logo design brief</li><li>Custom design concept</li><li>Digital files as agreed</li></ul><a class="btn btn-outline" href="#order" data-service="Logo Design">Request price</a></article>
+          <article class="price-card featured"><h3>Custom T-Shirts</h3><div class="price">Get a quote</div><p>For teams, events, staff uniforms and personal designs.</p><ul><li>Quantity-based quotation</li><li>Design and print options</li><li>Size and colour discussion</li></ul><a class="btn" href="#order" data-service="T-Shirt Printing">Request price</a></article>
+          <article class="price-card"><h3>Business Branding</h3><div class="price">Get a quote</div><p>For businesses that want a consistent professional look.</p><ul><li>Visiting card design/printing</li><li>Branding material options</li><li>Custom project scope</li></ul><a class="btn btn-outline" href="#order" data-service="Complete Branding">Request price</a></article>
+        </div>
+        <p class="price-note">No fixed prices are advertised here yet, so customers receive a quote based on their actual requirements.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="order">
+      <div class="container order-grid">
+        <div class="order-aside">
+          <div class="eyebrow">Let's work together</div>
+          <h3>Tell us what you have in mind.</h3>
+          <p>Fill in the form. It will open WhatsApp with your order details ready to send to Akash Design Studio.</p>
+          <div class="contact-line"><span class="mini-icon">✦</span><div><strong>Custom orders</strong><br><span style="color:var(--muted);font-size:.9rem">One item or bulk requirements</span></div></div>
+          <div class="contact-line"><span class="mini-icon">✦</span><div><strong>Design support</strong><br><span style="color:var(--muted);font-size:.9rem">Share your idea and preferences</span></div></div>
+          <div class="contact-line"><span class="mini-icon">✦</span><div><strong>Quote before confirming</strong><br><span style="color:var(--muted);font-size:.9rem">Discuss price and delivery first</span></div></div>
+        </div>
+        <form class="form-card" id="orderForm">
+          <div class="form-grid">
+            <div class="field"><label for="customerName">Your name *</label><input id="customerName" name="customerName" autocomplete="name" required placeholder="Enter your name"></div>
+            <div class="field"><label for="customerPhone">Your phone number</label><input id="customerPhone" name="customerPhone" inputmode="tel" placeholder="Optional"></div>
+            <div class="field"><label for="service">Select a service *</label><select id="service" name="service" required><option value="">Choose service</option><option>Logo Design</option><option>T-Shirt Printing</option><option>Visiting Card Printing</option><option>Complete Branding</option><option>Other Printing Work</option></select></div>
+            <div class="field"><label for="quantity">Quantity (if applicable)</label><input id="quantity" name="quantity" type="number" min="1" placeholder="e.g. 50"></div>
+            <div class="field"><label for="deadline">Required by</label><input id="deadline" name="deadline" type="date"></div>
+            <div class="field"><label for="budget">Approx. budget (optional)</label><select id="budget" name="budget"><option value="">Choose budget</option><option>Under ₹1,000</option><option>₹1,000–₹3,000</option><option>₹3,000–₹10,000</option><option>₹10,000+</option><option>Need advice</option></select></div>
+            <div class="field full"><label for="details">Tell us about your order *</label><textarea id="details" name="details" required placeholder="Design, T-shirt colour/size, card type, logo idea, quantity or other details..."></textarea></div>
+          </div>
+          <p class="form-help">Your message will be prepared in WhatsApp. Please check the details and press Send in WhatsApp to submit your order.</p>
+          <button type="submit" class="btn btn-whatsapp">☏ Send Order on WhatsApp</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head"><div><div class="eyebrow">FAQs</div><h2>Quick answers.</h2></div></div>
+        <div class="faq-grid">
+          <details><summary>Can I order in bulk?</summary><p>Yes. Share your quantity, design and deadline so we can prepare a suitable quotation.</p></details>
+          <details><summary>Can you help with a new logo?</summary><p>Choose Logo Design in the form and describe your business and preferred style.</p></details>
+          <details><summary>How much does printing cost?</summary><p>Pricing depends on quantity, material, print method and design. Contact us for a quote before confirming.</p></details>
+          <details><summary>How do I place an order?</summary><p>Fill in the order form, open WhatsApp and press Send after checking the prepared message.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="cta-band">
+          <div><h2>Ready to build your brand?</h2><p>Share your idea with Akash Design Studio today.</p></div>
+          <a class="btn" href="#order">Get Your Quote ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <a class="brand" href="#home"><span class="brand-mark">ADS</span><span class="brand-name">AKASH DESIGN STUDIO<span class="brand-tag">PRINT · DESIGN · BRAND</span></span></a>
+      <div>© <span id="year"></span> Akash Design Studio. All rights reserved.</div>
+      <div class="footer-links"><a href="#services">Services</a><a href="#order">Order</a><a href="#contact">Contact</a></div>
+    </div>
+  </footer>
+
+  <a class="wa-float" id="floatingWhatsApp" href="#" aria-label="Contact Akash Design Studio on WhatsApp" title="WhatsApp">☏</a>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /*
+      IMPORTANT SETUP:
+      Replace the digits below with your WhatsApp number, including country code.
+      India example: 7856851449
+      Do not use +, spaces, brackets or hyphens.
+    */
+    const WHATSAPP_NUMBER = "917856851449"; // <-- PUT YOUR REAL WHATSAPP NUMBER HERE
+
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    const toast = document.getElementById("toast");
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    menuToggle.addEventListener("click", () => {
+      const open = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(open));
+      menuToggle.textContent = open ? "✕" : "☰";
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+      });
+    });
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      window.setTimeout(() => toast.classList.remove("show"), 3200);
+    }
+
+    document.querySelectorAll("[data-service]").forEach(link => {
+      link.addEventListener("click", () => {
+        const chosenService = link.getAttribute("data-service");
+        const serviceSelect = document.getElementById("service");
+        if ([...serviceSelect.options].some(option => option.value === chosenService)) {
+          serviceSelect.value = chosenService;
+        }
+      });
+    });
+
+    function openWhatsApp(message) {
+      if (!/^91\d{10}$/.test(7856851449)) {
+        showToast("Website setup needed: add your 10-digit WhatsApp number in the code first.");
+        document.getElementById("customerName").focus();
+        return;
+      }
+      const url = "https://wa.me/" + 7856851449 + "?text=" + encodeURIComponent(message);
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    document.getElementById("orderForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+      const name = document.getElementById("customerName").value.trim();
+      const phone = document.getElementById("customerPhone").value.trim();
+      const service = document.getElementById("service").value;
+      const quantity = document.getElementById("quantity").value.trim();
+      const deadline = document.getElementById("deadline").value;
+      const budget = document.getElementById("budget").value;
+      const details = document.getElementById("details").value.trim();
+
+      if (!name || !service || !details) {
+        showToast("Please complete all required fields.");
+        return;
+      }
+
+      const message = [
+        "Hello Akash Design Studio! 👋",
+        "",
+        "I would like to request a quotation/order.",
+        "",
+        "Name: " + name,
+        phone ? "Phone: " + phone : null,
+        "Service: " + service,
+        quantity ? "Quantity: " + quantity : null,
+        deadline ? "Required by: " + deadline : null,
+        budget ? "Budget: " + budget : null,
+        "",
+        "Order details:",
+        details,
+        "",
+        "Please share the price and next steps. Thank you!"
+      ].filter(line => line !== null).join("\n");
+
+      openWhatsApp(message);
+    });
+
+    document.getElementById("floatingWhatsApp").addEventListener("click", function(event) {
+      event.preventDefault();
+      openWhatsApp("Hello Akash Design Studio! I would like to enquire about your printing and branding services.");
+    });
+  </script>
+</body>
+</html>
